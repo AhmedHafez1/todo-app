@@ -1,12 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:todo/models/todo.model.dart';
+import 'package:todo/providers/todo_notifier.dart';
 
-class NewTodo extends StatelessWidget {
+class NewTodo extends ConsumerWidget {
   final _controller = TextEditingController();
 
   NewTodo({super.key});
 
+  void addTodo(WidgetRef ref) {
+    ref
+        .read(todoProvider.notifier)
+        .add(Todo(id: DateTime.now().toString(), text: _controller.text));
+    _controller.clear();
+    Navigator.pop(ref.context);
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return AlertDialog(
       title: Text(
         "Add a new todo",
@@ -28,7 +39,7 @@ class NewTodo extends StatelessWidget {
           ),
         ),
         onSubmitted: (value) {
-          Navigator.pop(context);
+          addTodo(ref);
         },
       ),
       actions: [
@@ -52,7 +63,7 @@ class NewTodo extends StatelessWidget {
             foregroundColor: Colors.white,
           ),
           child: const Text("Add"),
-          onPressed: () => Navigator.pop(context, _controller.text),
+          onPressed: () => addTodo(ref),
         ),
       ],
     );

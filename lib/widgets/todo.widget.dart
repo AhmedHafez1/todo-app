@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:todo/models/todo.model.dart';
+import 'package:todo/providers/todo_notifier.dart';
 
-class ToDo extends StatelessWidget {
+class ToDo extends ConsumerWidget {
   final Todo todo;
 
   const ToDo({super.key, required this.todo});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10, top: 10),
       child: Container(
@@ -18,7 +20,12 @@ class ToDo extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Checkbox(value: todo.done, onChanged: (x) {}),
+            Checkbox(
+              value: todo.done,
+              onChanged: (value) {
+                ref.read(todoProvider.notifier).toggleDone(todo.id);
+              },
+            ),
             Text(todo.text),
           ],
         ),
