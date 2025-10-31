@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:todo/models/todo.model.dart';
+import 'package:todo/widgets/new_todo.widget.dart';
 import 'package:todo/widgets/todo.widget.dart';
 
 class Home extends StatelessWidget {
@@ -24,7 +25,9 @@ class Home extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.add),
-        onPressed: () {},
+        onPressed: () {
+          showDialog(context: context, builder: (context) => NewTodo());
+        },
       ),
     );
   }
