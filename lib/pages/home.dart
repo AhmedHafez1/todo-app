@@ -18,7 +18,20 @@ class _HomeState extends ConsumerState<Home> {
     List<Todo> todos = ref.watch(todoProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text("TO DO")),
+      appBar: AppBar(
+        title: const Text("TO DO"),
+        centerTitle: false,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.brush_outlined, size: 27),
+            tooltip: 'Clear',
+            color: Colors.white,
+            onPressed: () {
+              ref.read(todoProvider.notifier).clear();
+            },
+          ),
+        ],
+      ),
       body: Padding(
         padding: EdgeInsetsGeometry.fromLTRB(30, 15, 30, 15),
         child: ListView.builder(

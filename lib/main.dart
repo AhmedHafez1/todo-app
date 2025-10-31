@@ -19,7 +19,7 @@ class MainApp extends StatelessWidget {
       theme: ThemeData(
         appBarTheme: const AppBarTheme(
           centerTitle: true,
-          titleTextStyle: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          titleTextStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           backgroundColor: Colors.purple,
         ),
         scaffoldBackgroundColor: Colors.white,

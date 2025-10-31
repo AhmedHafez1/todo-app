@@ -4,8 +4,8 @@ import 'package:todo/models/todo.model.dart';
 class TodoNotifier extends StateNotifier<List<Todo>> {
   TodoNotifier()
     : super([
-        Todo(id: DateTime.now().toString(), text: "Learn Flutter"),
-        Todo(id: DateTime.now().toString(), text: "Learn Dart"),
+        Todo(id: DateTime.now().toString(), text: "Read Quran"),
+        Todo(id: DateTime.now().toString(), text: "Read Hadith"),
       ]);
 
   void clear() {
